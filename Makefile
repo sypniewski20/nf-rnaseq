@@ -17,6 +17,7 @@ GENOME_URL     := https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/rele
 TRANSCRIPT_URL := https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$(GENCODE_VERSION)/gencode.v$(GENCODE_VERSION).transcripts.fa.gz
 GTF_URL        := https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_$(GENCODE_VERSION)/gencode.v$(GENCODE_VERSION).chr_patch_hapl_scaff.annotation.gtf.gz
 CTAT_URL       := https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/GRCh38_gencode_v$(GENCODE_VERSION)_CTAT_lib_Oct292023.plug-n-play.tar.gz
+ARRIBA_BL_URL  := https://github.com/suhrig/arriba/releases/download/v2.5.1/arriba_v2.5.1.tar.gz
 
 # -- Local Paths (uncompressed) --
 GENOME_FA   := $(FASTA_DIR)/$(patsubst %.gz,%,$(notdir $(GENOME_URL)))
@@ -26,6 +27,7 @@ TRANSCRIPTS := $(FASTA_DIR)/$(patsubst %.gz,%,$(notdir $(TRANSCRIPT_URL)))
 # -- Images --
 QC_SIF      := $(SIF_DIR)/qc.sif
 RNA_SEQ_SIF := $(SIF_DIR)/rnaseq.sif
+ARRIBA_SIF  := $(SIF_DIR)/arriba.sif
 
 ########################################################
 
@@ -33,12 +35,12 @@ RNA_SEQ_SIF := $(SIF_DIR)/rnaseq.sif
 
 all: setup index
 
-setup: containers download_refs download_ctat
+setup: containers download_refs download_ctat download_arriba_blacklist
 
 index: STAR-index salmon-index
 
 # -- Step 1: Build Containers --
-containers: $(QC_SIF) $(RNA_SEQ_SIF) $(STAR_FUSION_SIF)
+containers: $(QC_SIF) $(RNA_SEQ_SIF) $(STAR_FUSION_SIF) $(ARRIBA_SIF)
 
 $(SIF_DIR)/%.sif: $(DEPLOYMENT_DIR)/singularity/def/%.def
 	mkdir -p $(SIF_DIR)
@@ -87,6 +89,13 @@ download_ctat:
 		-C $(REF_DIR)/ctat_resource_lib \
 		--strip-components=1
 	rm $(REF_DIR)/ctat_resource_lib/$(notdir $(CTAT_URL))
+
+# -- Step 6: Download ARriba Blacklist --
+download_arriba_blacklist:
+	mkdir -p $(REF_DIR)/arriba
+	curl -L $(ARRIBA_BL_URL) \
+	  | tar -xzf - -C $(REF_DIR)/arriba --strip-components=2 arriba_v2.5.1/database/blacklist_hg38_GRCh38_v2.5.1.tsv.gz
+	zcat $(REF_DIR)/arriba/blacklist_hg38_GRCh38_v2.5.1.tsv.gz | sed 's/^\([0-9]\)/chr\1/' > $(REF_DIR)/arriba/ucsc_blacklist_hg38_GRCh38_v2.5.1.tsv
 
 # -- Clean --
 clean:

@@ -44,9 +44,3 @@ From: mambaorg/micromamba:1.5.8
     export PATH=/opt/envs/rnaseq/bin:$PATH
     export LC_ALL=en_US.UTF-8
     export LANG=en_US.UTF-8
-
-########################################################
-# METADATA
-########################################################
-%labels
-    Purpose QC stack (fastqc/multiqc/mosdepth via micromamba + conda-lock audit)

@@ -1,13 +1,15 @@
-include { SALMON_QUANT } from '../modules/salmon.nf'
+include { SALMON_QUANT; SALMON_INDEX_FUSION } from '../modules/salmon.nf'
 
 workflow salmon_workflow {
 
     take:
         ch_fq
+        ch_fusion_fasta
 
     main:
 
-        SALMON_QUANT(ch_fq, params.salmon_index_dir)
+        SALMON_INDEX_FUSION(ch_fusion_fasta, params.fasta_transcript, params.fasta_genome)
+        SALMON_QUANT(ch_fq, SALMON_INDEX_FUSION.out)
     
     emit:
 

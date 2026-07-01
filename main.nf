@@ -50,7 +50,8 @@ workflow {
     star_workflow(qc_ch.fastq_trimmed)
 
     // -- Run Salmon --
-    salmon_workflow(qc_ch.fastq_trimmed)
+    salmon_workflow(qc_ch.fastq_trimmed,
+                    star_workflow.out.fusion_fasta)
 
     // -- Run MultiQC --
     ch_multiqc = qc_ch.fastp_logs

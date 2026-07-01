@@ -19,6 +19,7 @@ process STAR_ALIGNMENT {
             --outFileNamePrefix ${sample}_ \
             --readFilesCommand "gunzip -c" \
             --outSAMtype BAM SortedByCoordinate \
+            --chimOutType WithinBAM SoftClip Junctions \
             --chimSegmentMin 12 \
             --chimJunctionOverhangMin 8 \
             --chimOutJunctionFormat 1 \
