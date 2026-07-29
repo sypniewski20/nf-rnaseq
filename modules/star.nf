@@ -27,7 +27,7 @@ process STAR_ALIGNMENT {
             --alignMatesGapMax 100000 \
             --alignIntronMax 100000 \
             --alignSJstitchMismatchNmax 5 -1 5 5 \
-            --outSAMattrRGline ID:GRPundef \
+            --outSAMattrRGline ID:${sample} SM:${sample} LB:${sample} PL:ILLUMINA PU:${sample} \
             --chimMultimapScoreRange 3 \
             --chimScoreJunctionNonGTAG -4 \
             --chimMultimapNmax 20 \
@@ -47,7 +47,7 @@ process STAR_ALIGNMENT {
 process MARK_DUPLICATES {
     publishDir "${params.outfolder}/${params.runID}/STAR/${sample}", mode: 'copy', overwrite: true
     tag "${sample}"
-    label 'gatk'
+    label 'rnaseq'
     label 'medium'
     input:
         tuple val(sample), path(bam), path(bai)

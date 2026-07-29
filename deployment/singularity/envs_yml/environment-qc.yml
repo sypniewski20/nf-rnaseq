@@ -9,6 +9,7 @@ dependencies:
   - mosdepth=0.3.13
   - python=3.11
   - seqkit
+  - fastp
 
 platforms:
   - linux-64

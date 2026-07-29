@@ -1,6 +1,6 @@
 process FASTP_PROCESSING {
 	publishDir "${params.outfolder}/${params.runID}/fastp/${sample}", pattern: "fastp.*", mode: 'copy', overwrite: true
-	label 'rnaseq'
+	label 'qc'
 	tag "${sample}"
 	label 'medium'
 	input:
@@ -44,6 +44,8 @@ process MULTIQC {
     label 'tiny'
 	input:
 		path(input)
+	output:
+		path("${params.runID}*")
 	script:
 		"""
 

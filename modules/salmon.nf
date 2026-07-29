@@ -1,6 +1,6 @@
 process SALMON_INDEX_FUSION {
     publishDir "${params.outfolder}/${params.runID}/salmon_index", mode: 'copy'
-    label 'core'
+    label 'rnaseq'
     label 'large'
 
     input:
@@ -45,8 +45,8 @@ process SALMON_QUANT {
             -1 ${read_1} \
             -2 ${read_2} \
             -p ${task.cpus} \
-            --validateMappings \
-            -o ${sample}_salmon
+            -o ${sample}_salmon \
+            --sketch
 
         """
 }

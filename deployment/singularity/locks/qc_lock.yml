@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: d1b5a9cf7107e54e0626f85458c2c66bd8ffe236f3e06bcc3861dd92be7b91dc
+    linux-64: f8b67c43257c4da911d6850d918c33e78fee16f1a3162a56fc80b01477dd4605
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -288,6 +288,22 @@ package:
   hash:
     md5: 4c2a8fef270f6c69591889b93f9f55c1
     sha256: bb47aec5338695ff8efbddbc669064a3b10fe34ad881fb8ad5d64fbfa6910ed1
+  category: main
+  optional: false
+- name: fastp
+  version: 1.3.6
+  manager: conda
+  platform: linux-64
+  dependencies:
+    isa-l: '>=2.31.1,<3.0a0'
+    libdeflate: '>=1.25,<1.26.0a0'
+    libgcc: '>=14'
+    libhwy: '>=1.3.0,<1.4.0a0'
+    libstdcxx: '>=14'
+  url: https://conda.anaconda.org/bioconda/linux-64/fastp-1.3.6-h43da1c4_0.conda
+  hash:
+    md5: 0cc081919b1a2f80ce6cb120fa7dc0f5
+    sha256: f82bb110034f139095659eec09771f20772f5f63aa3b28af4697b9ddca831117
   category: main
   optional: false
 - name: fastqc
@@ -606,6 +622,19 @@ package:
   hash:
     md5: ffc17e785d64e12fc311af9184221839
     sha256: 43e2a5497cad1598ff88a3e69f69bc88b7b8f141fa63c60eab5db296317318b8
+  category: main
+  optional: false
+- name: isa-l
+  version: 2.31.1
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+  url: https://conda.anaconda.org/conda-forge/linux-64/isa-l-2.31.1-hb9d3cd8_1.conda
+  hash:
+    md5: 00f364ec0a7e975ec9d2fc720b19c129
+    sha256: 75b15f01a6b286630c4a98be0d05e286275a5ef3868e23e6d9644e51b73650e1
   category: main
   optional: false
 - name: jinja2
@@ -1024,6 +1053,20 @@ package:
   hash:
     md5: 99cf21100441e51272f1cd6fe0632a20
     sha256: 6d8e793042affd18ca1784b7794fab14d16f54f984777ce6ab86bacaa465ab0d
+  category: main
+  optional: false
+- name: libhwy
+  version: 1.3.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=14'
+    libstdcxx: '>=14'
+  url: https://conda.anaconda.org/conda-forge/linux-64/libhwy-1.3.0-h4c17acf_1.conda
+  hash:
+    md5: c2a0c1d0120520e979685034e0b79859
+    sha256: 2bdd1cdd677b119abc5e83069bec2e28fe6bfb21ebaea3cd07acee67f38ea274
   category: main
   optional: false
 - name: libiconv

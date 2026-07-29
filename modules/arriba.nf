@@ -37,15 +37,12 @@ process ARRIBA_FASTA {
     input:
         tuple val(sample), path(fusions)
     output:
-        tuple val(sample), path("${sample}_fusions.fasta")
+        path("${sample}_fusions.fasta")
     script:
     """
 
-    awk -F'\t' 'NR>1 && \$28 != "." {
-        print ">" \$1 "--" \$2 "_" NR-1
-        print toupper(\$28)
-    }' ${fusions} > ${sample}_fusions.fasta
-
+    fasta_extract.awk ${fusions} > ${sample}_fusions.fasta
+    
     """
 }
 
@@ -55,15 +52,15 @@ process FASTA_FUSION_MERGE {
     label 'small'
     input:
         path(fusions_fasta)
-        path(fasta)
     output:
-        path("fusions_${fasta.baseName}")
+        path("fusions_merged.fasta"), emit: ch_fusions_merged
+        path("fusions_id.txt"), emit: ch_fusions_id
     script:
     """
 
     cat ${fusions_fasta} | \
-    seqkit rmdup -s | \
-    cat - ${fasta} > "fusions_${fasta.baseName}"
+    seqkit rmdup -s > "fusions_merged.fasta"
+    grep '>' fusions_merged.fasta | sed 's/>//' > fusions_id.txt
     
     """
 }
