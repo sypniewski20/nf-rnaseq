@@ -31,7 +31,7 @@ ARRIBA_SIF  := $(SIF_DIR)/arriba.sif
 
 ########################################################
 
-.PHONY: all setup containers download_refs download_ctat index clean
+.PHONY: all setup containers download_refs download_ctat download_arriba_blacklist index STAR-index salmon-index clean
 
 all: setup index
 
@@ -40,7 +40,7 @@ setup: containers download_refs download_ctat download_arriba_blacklist
 index: STAR-index salmon-index
 
 # -- Step 1: Build Containers --
-containers: $(QC_SIF) $(RNA_SEQ_SIF) $(STAR_FUSION_SIF) $(ARRIBA_SIF)
+containers: $(QC_SIF) $(RNA_SEQ_SIF) $(ARRIBA_SIF)
 
 $(SIF_DIR)/%.sif: $(DEPLOYMENT_DIR)/singularity/def/%.def
 	mkdir -p $(SIF_DIR)
